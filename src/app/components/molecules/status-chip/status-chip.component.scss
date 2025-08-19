@@ -1,0 +1,152 @@
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  border-radius: var(--border-radius-lg);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &__text {
+    font-size: inherit;
+  }
+
+  &__count {
+    font-size: inherit;
+    opacity: 0.8;
+  }
+
+  // Sizes
+  &--sm {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    
+    .status-chip__dot {
+      width: 4px;
+      height: 4px;
+    }
+  }
+
+  &--md {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+
+  &--lg {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-base);
+    
+    .status-chip__dot {
+      width: 8px;
+      height: 8px;
+    }
+  }
+
+  // Status variants based on the application workflow
+  &--draft {
+    background-color: #F3F4F6;
+    color: #374151;
+    
+    .status-chip__dot {
+      background-color: #6B7280;
+    }
+  }
+
+  &--ready {
+    background-color: #EFF6FF;
+    color: var(--primary-blue);
+    
+    .status-chip__dot {
+      background-color: var(--primary-blue);
+    }
+  }
+
+  &--requested {
+    background-color: #FEF3C7;
+    color: #92400E;
+    
+    .status-chip__dot {
+      background-color: var(--warning-orange);
+    }
+  }
+
+  &--progress {
+    background-color: #DBEAFE;
+    color: #1E40AF;
+    
+    .status-chip__dot {
+      background-color: #3B82F6;
+    }
+  }
+
+  &--quoted {
+    background-color: #E0E7FF;
+    color: #3730A3;
+    
+    .status-chip__dot {
+      background-color: #6366F1;
+    }
+  }
+
+  &--booked {
+    background-color: #D1FAE5;
+    color: #065F46;
+    
+    .status-chip__dot {
+      background-color: var(--success-green);
+    }
+  }
+
+  &--rejected {
+    background-color: #FEE2E2;
+    color: #991B1B;
+    
+    .status-chip__dot {
+      background-color: var(--error-red);
+    }
+  }
+
+  // Generic variants
+  &--success {
+    background-color: #D1FAE5;
+    color: #065F46;
+    
+    .status-chip__dot {
+      background-color: var(--success-green);
+    }
+  }
+
+  &--warning {
+    background-color: #FEF3C7;
+    color: #92400E;
+    
+    .status-chip__dot {
+      background-color: var(--warning-orange);
+    }
+  }
+
+  &--error {
+    background-color: #FEE2E2;
+    color: #991B1B;
+    
+    .status-chip__dot {
+      background-color: var(--error-red);
+    }
+  }
+
+  &--info {
+    background-color: #EFF6FF;
+    color: var(--primary-blue);
+    
+    .status-chip__dot {
+      background-color: var(--primary-blue);
+    }
+  }
+}

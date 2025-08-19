@@ -1,0 +1,134 @@
+.date-picker-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+
+  &--disabled {
+    opacity: 0.5;
+  }
+}
+
+.date-picker-label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.date-picker-required {
+  color: var(--error-red);
+  margin-left: 2px;
+}
+
+.date-picker-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.date-picker-input {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  background-color: var(--white);
+  color: var(--text-primary);
+  transition: all 0.2s ease-in-out;
+  font-family: inherit;
+  appearance: none;
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 2px var(--primary-blue-light);
+  }
+
+  &:disabled {
+    background-color: var(--secondary-gray);
+    cursor: not-allowed;
+  }
+
+  &:read-only {
+    background-color: var(--secondary-gray);
+  }
+
+  // Sizes
+  &--sm {
+    padding: var(--spacing-sm) 40px var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+    height: 32px;
+  }
+
+  &--md {
+    padding: var(--spacing-md) 40px var(--spacing-md) var(--spacing-md);
+    font-size: var(--font-size-base);
+    height: 40px;
+  }
+
+  &--lg {
+    padding: var(--spacing-lg) 48px var(--spacing-lg) var(--spacing-lg);
+    font-size: var(--font-size-lg);
+    height: 48px;
+  }
+
+  &--error {
+    border-color: var(--error-red);
+
+    &:focus {
+      border-color: var(--error-red);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+    }
+  }
+
+  // Custom date input styling
+  &::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  &::-webkit-datetime-edit {
+    padding: 0;
+  }
+
+  &::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+
+  &::-webkit-datetime-edit-text {
+    padding: 0 2px;
+  }
+
+  &::-webkit-datetime-edit-month-field,
+  &::-webkit-datetime-edit-day-field,
+  &::-webkit-datetime-edit-year-field {
+    padding: 0 2px;
+  }
+}
+
+.date-picker-icon {
+  position: absolute;
+  right: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.date-picker-error {
+  font-size: var(--font-size-sm);
+  color: var(--error-red);
+  margin-top: var(--spacing-xs);
+}
+
+.date-picker-help {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+.date-picker-wrapper--error .date-picker-label {
+  color: var(--error-red);
+}
